@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Polski — epoki</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Polski">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--card:#f6f5f2;--ink:#1a1a1a;--mut:#6b6b6b;--line:#e3e1dc;--acc:#1f4fd1;--accbg:#e8eefc;--ok:#1d7a3e;--okbg:#e3f3e8;--no:#b42318;--nobg:#fbe6e4;--hk:#fff4d6;--hkink:#5a4200}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f1f;--ink:#ededed;--mut:#9a9a9a;--line:#333;--acc:#8fb0ff;--accbg:#1d2747;--ok:#7fd49b;--okbg:#17321f;--no:#ff9b91;--nobg:#3a1714;--hk:#3a3010;--hkink:#f3dc9a}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 80px) env(safe-area-inset-left)}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:4px 0 12px;font-weight:700}
+h3{font-size:22px;margin:2px 0 8px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}
+.nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;background:none;font-size:14px;color:var(--mut)}
+.nav button.on{color:var(--acc);font-weight:600}
+.ep{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin:0 -16px 12px;padding-inline:16px;scrollbar-width:none}
+.ep button{flex:none;font-size:15px;min-height:40px;padding:6px 14px;border-radius:20px}
+.ep button.on{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.cd{background:var(--card);border-radius:16px;padding:16px;margin:0 0 12px}
+.sm{font-size:14px;color:var(--mut)}
+.vibe{font-family:Georgia,serif;font-size:19px;margin:0 0 10px}
+.tg div{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tg div:last-child{border:0}
+.tg b{display:block}
+.hk{background:var(--hk);color:var(--hkink);border-radius:12px;padding:12px;font-size:15px;margin-top:12px}
+ul{margin:0;padding-left:20px;font-size:15px}li{margin:4px 0}
+.op{display:block;width:100%;text-align:left;margin:8px 0;background:var(--bg)}
+.ok{background:var(--okbg)!important;color:var(--ok);border-color:var(--ok)!important}
+.no{background:var(--nobg)!important;color:var(--no);border-color:var(--no)!important}
+.flip{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
+.prim{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.err{color:var(--no);font-size:14px;margin-top:6px;min-height:20px}
+</style>
+</head>
+<body>
+<main id="view"><h1>Polski — epoki</h1><p class="sm">Загрузка…</p></main>
+<nav class="nav" id="tabs"></nav>
+<script>
+{
+const E=[
+{n:'Antyk',y:'VII–III w. p.n.e.',v:'Греки впервые спросили «из чего всё?» и «как жить?» без ответа «так решили боги».',s:'Сначала искали первоначало мира (arche), потом переключились на человека. Рим завоевал Грецию, но забрал её философию себе — особенно практичные школы «как жить»: стоицизм и эпикуреизм. Они потом вернутся в ренессансе (Kochanowski, Horacy).',t:[['Tales','arche — первоэлемент мира'],['Heraklit','„wszystko płynie”, нельзя дважды войти в ту же реку; logos'],['Demokryt','атомы и пустота'],['Pitagoras','мир = числа, математика + мистика, реинкарнация'],['Sofiści','все ценности относительны'],['Sokrates','„wiem, że nic nie wiem”; ценности абсолютны'],['Platon','мир идей, наш мир — тень (jaskinia); идеальное государство → utopia; Atlantyda (hybris)'],['Arystoteles','materia + forma; Pierwsza Przyczyna; katharsis („litość i trwoga”)'],['Stoicyzm','спокойствие и дистанция и к счастью, и к беде (Seneka, Marek Aureliusz)'],['Epikureizm','радость жизни, избегай страдания, carpe diem, после смерти ничего']],x:[],h:'Цепочка учитель→ученик: Sokrates → Platon → Arystoteles (С-П-А, как «спа»). Платон = идеи, Аристотель = вещи.'},
+{n:'Średniowiecze',y:'V–XV w.',v:'В центре всего Бог, а земная жизнь — лишь подготовка к вечной.',s:'Рим рухнул, христианство стало общим языком Европы (uniwersalizm: одна вера, латынь, одни образцы). Литература учит, как правильно жить и умирать — это pareneza (образцы для подражания). Художник анонимен: творит ad maiorem Dei gloriam. Картинки в церквях — Biblia pauperum, «Библия для бедных», которые не умеют читать.',t:[['teocentryzm','Бог в центре'],['dualizm','дух / материя, sacrum / profanum, добро / зло'],['pareneza','литература образцов: władca, rycerz, święty'],['hagiografia','жития святых'],['asceza','умерщвление плоти: wschodnia (Aleksy, крайняя) и zachodnia (Franciszek, радостная)'],['memento mori','помни о смерти'],['ars bene moriendi','искусство красиво умереть (Roland)'],['danse macabre','танец смерти — смерть уравнивает всех'],['etos rycerski','честь + вера'],['Augustyn','борьба добра и зла, predestynacja, civitas Dei / civitas terrena'],['Tomasz z Akwinu','„wiara nie przeczy rozumowi, ale go przekracza”, лестница бытия'],['Franciszek','любовь к природе, звери — братья меньшие, покровитель экологов'],['scholastyka / mistyka','разумом доказать веру / найти Бога молитвой и аскезой']],x:['Legenda o św. Aleksym','Pieśń o Rolandzie','Rozmowa Mistrza Polikarpa ze Śmiercią','Kwiatki św. Franciszka','Kronika polska Galla Anonima','Boska Komedia — „Porzućcie wszelką nadzieję…”'],h:'Алексей — святой-«минималист»: отказался от всего, даже от жены в первую ночь. Роланд умирает «правильно»: лицом к врагу, с молитвой. Это два ответа на вопрос «как жить и умирать».'},
+{n:'Renesans',y:'XVI w.',v:'Человек снова в центре: он сам себя создаёт.',s:'1453 — турки берут Константинополь, греческие учёные бегут в Италию с античными книгами. Плюс открытия, Kopernik, reformacja — авторитет Церкви трещит. Рыцарь становится шляхтичем-помещиком и придворным, святой-аскет — учёным, анонимный ремесленник — знаменитым художником при меценате.',t:[['antropocentryzm / humanizm','„człowiek jest miarą wszechrzeczy”, „nic, co ludzkie, nie jest mi obce”'],['mecenat','богачи спонсируют художников'],['Machiavelli „Książę”','лев (честь) → лиса (эффективность); cel uświęca środki'],['Morus „Utopia”','идеальное государство (вслед за Платоном)'],['Montaigne „Próby”','эссе; изменчивость человека → relatywizm'],['Erazm „Pochwała głupoty”','ирония над фанатизмом, за терпимость'],['Pico della Mirandola','человек может стать и ангелом, и зверем'],['poeta doctus','поэт-учёный; exegi monumentum (Horacy)'],['homo viator / Fortuna','жизнь как плавание по морю, изменчивая судьба']],x:['Kochanowski: Pieśni (стоицизм + эпикуреизм + вера)','Treny IX, X, XI — крах мудрости, веры, добродетели','Tren XIX — сон, „ludzkie przygody ludzkie noś”','Odprawa posłów greckich: Antenor (патриот) vs Aleksander (эгоист) vs Iketaon (популист)','Skarga, Kazania sejmowe: ojczyzna = matka, ojczyzna = okręt','Rej, Żywot człowieka poczciwego'],h:'Treny: у Кохановского умирает дочь Уршулька, и рушится вся его ренессансная философия (IX–XI). В XIX ему снится мать с Уршулькой и говорит: неси человеческую судьбу по-человечески.'},
+{n:'Barok',y:'XVII w.',v:'Мир огромный, пугающий и мимолётный — человек «разорван внутри».',s:'Тридцатилетняя война, kontrreformacja (иезуиты). Механические часы → мир это механизм, который Бог завёл. Телескоп показал: в космосе пустота, нет ангелов. Отсюда тревога, роскошь, контрасты: theatrum mundi (мир — театр) и vanitas (всё тщета).',t:[['theatrum mundi','мир — театр, люди — актёры'],['vanitas','„marność nad marnościami” (Kohelet): черепа, свечи, часы, цветы'],['koncept','остроумная неожиданная идея в стихе (Morsztyn)'],['Sarmata','шляхтич-сармат (Pasek, Potop)'],['Kartezjusz','„cogito, ergo sum”, сомнение — основа знания'],['Pascal','человек — „trzcina myśląca”; zakład Pascala'],['Newton','закон тяготения, мир = механизм'],['Leibniz','harmonia przedustawna; „najlepszy z możliwych światów”']],x:['Naborowski: Krótkość żywota, Marność','Morsztyn: Do trupa, Niestatek','Sęp-Szarzyński: „wątły, niebaczny, rozdwojony w sobie”','Makbet — власть, судьба, ответственность (контекст: Balladyna)','Molier, Skąpiec — деньги и семья'],h:'Лейбниц сказал «лучший из миров» — через 100 лет Вольтер высмеет это в «Кандиде». Связка барок→просвещение, её любят спрашивать.'},
+{n:'Oświecenie',y:'XVIII w.',v:'Разум всё починит: государство, школу, человека.',s:'Устали от религиозных войн и абсолютизма — решили реформировать мир разумом. Encyklopedia, газеты, театры, утопии. Kant: человечество «повзрослело». В Польше Станислав Август Понятовский (1764–1795) спасает страну реформами (KEN, Konstytucja 3 Maja 1791), но разделы 1772, 1793, 1795 стирают Польшу с карты.',t:[['racjonalizm / empiryzm / sensualizm','разум / опыт / чувства как источник знания'],['deizm','Бог создал мир и не вмешивается'],['utylitaryzm','своё благо подчиняй благу общества'],['3 nurty','klasycyzm (античные образцы, decorum), sentymentalizm (чувства, природа), rokoko (лёгкость)'],['Locke','tabula rasa; право на жизнь, свободу, собственность'],['Monteskiusz','trójpodział władzy'],['Wolter „Kandyd”','против «лучшего из миров»; Eldorado; „uprawiać swój ogródek”; труд гонит nudę, występek, ubóstwo'],['Rousseau','назад к природе, цивилизация портит человека'],['Kant','„niebo gwiaździste nade mną, prawo moralne we mnie”; imperatyw kategoryczny'],['KEN','первое министерство образования, светские школы']],x:['Krasicki: bajki (животные = аллегории, морал)','Krasicki: Świat zepsuty (ojczyzna = tonący okręt, как у Skargi), Pijaństwo','Karpiński: Laura i Filon — sielanka, mit Arkadii','Defoe: Robinson Crusoe; Swift: Podróże Guliwera','Daty: I rozbiór 1772, Konstytucja 1791, Targowica 1792, II rozbiór 1793, insurekcja 1794, III rozbiór 1795'],h:'«Возделывай свой сад» = хватит философствовать о лучшем из миров, займись делом рядом с тобой.'},
+{n:'Romantyzm',y:'1822–1863/64 (PL)',v:'Сердце важнее разума, нация важнее жизни.',s:'Французская революция обещала свободу, а кончилась террором и Наполеоном → вера в разум рушится. Наполеон — кумир молодёжи, но после 1815 монархи возвращаются. Для поляков, у которых нет государства, романтизм — способ сохранить нацию: фольклор, традиция, миссия. Польский старт — „Ballady i romanse” 1822, конец — Powstanie styczniowe 1863/64.',t:[['„czucie i wiara” vs „szkiełko i oko”','романтик vs просветитель (Romantyczność)'],['ludowość','фольклор = подлинная душа нации'],['irracjonalizm','сердце над разумом'],['historyzm / Hegel','teza + antyteza = synteza; история как шахматы Бога и Сатаны'],['werteryzm / Weltschmerz','несчастная любовь, «мировая скорбь», одиночество'],['bohater bajroniczny','герой с тёмной тайной (Jacek Soplica)'],['prometeizm','жертва ради людей, бунт против Бога (Konrad)'],['mesjanizm','„Polska Chrystusem narodów” — страдание имеет смысл'],['winkelriedyzm','Польша как Винкельрид гибнет за свободу других (Kordian)'],['tyrteizm','призыв к борьбе'],['Fichte / Schelling','воля творит мир / природа живая, искусство — высшее познание']],x:['Romantyczność, Oda do młodości','Dziady II — кто не знал горя, не любил — не попадёт в рай','Dziady III: Salon Warszawski, Wielka Improwizacja, Widzenie ks. Piotra, sen Senatora','Pan Tadeusz — epopeja, Soplicowo = Arkadia, 1811–12, писан в Париже','Kordian — ответ на Dziady, Mont Blanc, Strach i Imaginacja','Balladyna („Makbet w spódnicy”), Grób Agamemnona („pawiem narodów byłaś i papugą”)','Norwid: W Weronie, Fatum vs Moja piosnka, Coś ty Atenom zrobił…'],h:'Конрад в Wielka Improwizacja требует у Бога власти «над душами» — гордыня. Ксёндз Пётр смиренно молится — и ему дано видение. Бунт vs покорность — готовый ответ на «postawy wobec Boga».'},
+{n:'Pozytywizm',y:'po 1864',v:'Хватит умирать за Польшу — давайте для неё работать.',s:'Январское восстание разгромлено, молодёжь в шоке. Вместо меча — наука и труд. Uwłaszczenie chłopów (1864) разоряет аристократию — поэтому Łęccy нуждаются в Вокульском. Идеи с Запада: Comte, Darwin, Mill, Spencer. Свой польский план: praca u podstaw, praca organiczna, emancypacja kobiet, asymilacja Żydów. „Lalka” показывает, как этот план проваливается.',t:[['scjentyzm','вера в науку'],['ewolucjonizm','Darwin: dobór naturalny, walka o byt'],['determinizm','Taine: rasa, środowisko, moment dziejowy формируют человека'],['utylitaryzm (Mill)','ценность человека = его польза обществу'],['organicyzm (Spencer)','общество = организм'],['Comte','3 фазы: teologiczna → metafizyczna → pozytywna'],['praca u podstaw','учить самых бедных'],['praca organiczna','все слои работают на общее благо'],['legalizm','действовать в рамках закона'],['realizm','роман = «зеркало на большой дороге» (Stendhal)']],x:['Wokulski — self-made man + романтик; „syndrom Wokulskiego”','Izabela — „syndrom Izabeli”: любовь не надо заслуживать','Starski — jungowski cień Wokulskiego','Rzecki — устаревший романтик, культ Наполеона, theatrum mundi в витринах','Geist, Ochocki — учёные-идеалисты','Paryż: gąsienica → poczwarka → motyl (метафора перемены)'],h:'Таблица «романтизм vs позитивизм»: сердце/разум, борьба/труд, индивидуализм/коллектив, поэзия/проза, дионисийская/аполлоновская эпоха.'}
+];
+const F=[['Heraklit','„wszystko płynie”'],['Sokrates','„wiem, że nic nie wiem”'],['Platon','świat idei, jaskinia'],['Arystoteles','katharsis, materia i forma'],['Augustyn','predestynacja, civitas Dei'],['Tomasz z Akwinu','wiara nie przeczy rozumowi'],['Machiavelli','lis zamiast lwa, cel uświęca środki'],['Pico della Mirandola','człowiek: anioł albo zwierzę'],['Montaigne','eseje, relatywizm'],['Kartezjusz','cogito, ergo sum'],['Pascal','trzcina myśląca, zakład'],['Leibniz','najlepszy z możliwych światów'],['Locke','tabula rasa'],['Monteskiusz','trójpodział władzy'],['Wolter','uprawiać swój ogródek'],['Rousseau','powrót do natury'],['Kant','imperatyw kategoryczny, przewrót kopernikański'],['Hegel','teza + antyteza = synteza'],['Fichte','czyn, kult jednostki wybitnej'],['Schelling','natura żywa, sztuka = poznanie'],['Comte','trzy fazy rozwoju ludzkości'],['Darwin','dobór naturalny, walka o byt'],['Mill','utylitaryzm'],['Spencer','organicyzm, socjologia'],['Taine','rasa, środowisko, moment'],['vanitas','marność, przemijanie'],['theatrum mundi','świat jako teatr'],['pareneza','wzorce osobowe'],['danse macabre','taniec śmierci'],['mesjanizm','Polska Chrystusem narodów'],['winkelriedyzm','Polska ginie za innych (Kordian)'],['prometeizm','poświęcenie, bunt dla ludzi'],['werteryzm','nieszczęśliwa miłość, Weltschmerz'],['deizm','Bóg nie ingeruje w świat']];
+const Q=[
+['Kto powiedział „wszystko płynie”?',['Heraklit','Tales','Demokryt'],0,'Heraklit — река, которая всегда другая.'],
+['Asceza „zachodnia”, radosna, z miłością do natury to wzór…',['św. Aleksego','św. Franciszka','Rolanda'],1,'Алексей — восточная, крайняя аскеза; Франциск — западная.'],
+['„Biblia pauperum” to…',['Biblia dla duchownych','obrazy i witraże dla niepiśmiennych','pierwsza Biblia drukowana'],1,'Картинки в храме вместо текста для тех, кто не читает.'],
+['Machiavelli porównuje skutecznego władcę do…',['lwa','lisa','orła'],1,'Средневековый король — лев (честь), новый — лиса (эффективность).'],
+['W Trenach IX–XI Kochanowski…',['chwali mądrość','kwestionuje mądrość, wiarę i cnotę','opisuje wojnę'],1,'Кризис мировоззрения; восстановление — в Tren XIX.'],
+['„Ludzkie przygody ludzkie noś” pochodzi z…',['Trenu XIX','Odprawy posłów greckich','Pieśni świętojańskiej'],0,'Слова матери поэта во сне.'],
+['Antenor w „Odprawie posłów greckich” to…',['egoista','populista','patriota'],2,'Aleksander — эгоист, Iketaon — популист.'],
+['Motyw ojczyzny jako tonącego okrętu łączy…',['Skargę i Krasickiego','Reja i Paska','Mickiewicza i Prusa'],0,'Kazania sejmowe и Świat zepsuty.'],
+['„Cogito, ergo sum” — kto?',['Pascal','Kartezjusz','Newton'],1,'Сомневаюсь → мыслю → существую.'],
+['„Najlepszy z możliwych światów” — kto to głosił, a kto wyśmiał?',['Leibniz / Wolter','Wolter / Leibniz','Kant / Rousseau'],0,'Барочный Лейбниц, просветитель Вольтер в «Кандиде».'],
+['Motyw vanitas oznacza…',['radość życia','marność i przemijanie','walkę o wolność'],1,'Vanitas vanitatum — Kohelet; черепа, клепсидры.'],
+['„Wątły, niebaczny, rozdwojony w sobie” — człowiek u…',['Sępa-Szarzyńskiego','Naborowskiego','Krasickiego'],0,'Сонет IV — барочное раздвоение человека.'],
+['Deizm to pogląd, że…',['Boga nie ma','Bóg stworzył świat i nie ingeruje','Bóg jest w naturze'],1,'Часовщик завёл часы и ушёл.'],
+['Tabula rasa — kto?',['Locke','Monteskiusz','Kant'],0,'Разум при рождении — чистая доска.'],
+['Trójpodział władzy zaproponował…',['Rousseau','Monteskiusz','Wolter'],1,'Законодательная, исполнительная, судебная.'],
+['Konstytucja 3 Maja — rok?',['1772','1791','1795'],1,'1772 — I раздел, 1795 — III.'],
+['Sielanka „Laura i Filon” to nurt…',['klasycyzm','sentymentalizm','rokoko'],1,'Karpiński, чувства и природа, Аркадия.'],
+['Początek romantyzmu w Polsce to…',['1815','1822','1830'],1,'„Ballady i romanse” Мицкевича.'],
+['„Czucie i wiara” przeciw „szkiełku i oku” to…',['Oda do młodości','Romantyczność','Dziady II'],1,'Karusia верит сердцем, Starzec — науке.'],
+['Bohater bajroniczny ma…',['mroczną tajemnicę/winę','wielki majątek','poczucie humoru'],0,'Например, Jacek Soplica убил Стольника.'],
+['Mesjanizm pojawia się w…',['Wielkiej Improwizacji','Widzeniu ks. Piotra','scenie u Senatora'],1,'Импровизация — прометеизм Конрада.'],
+['Winkelriedyzm to idea z…',['Kordiana','Pana Tadeusza','Balladyny'],0,'Монолог на Монблане.'],
+['„Pawiem narodów byłaś i papugą” — utwór?',['Testament mój','Grób Agamemnona','Fatum'],1,'Słowacki критикует шляхту.'],
+['Teza + antyteza = synteza — kto?',['Hegel','Fichte','Comte'],0,'Триада Гегеля.'],
+['Utylitaryzm w pozytywizmie sformułował…',['Spencer','Mill','Darwin'],1,'Spencer — организм-общество.'],
+['Praca u podstaw to…',['edukacja najbiedniejszych','budowa kolei','walka zbrojna'],0,'Учить народ, особенно крестьян.'],
+['Kim jest Starski wobec Wokulskiego?',['przyjacielem','jungowskim cieniem','ojcem'],1,'Полная противоположность и соперник.'],
+['„Syndrom Izabeli” wg Tokarczuk to przekonanie, że…',['miłość trzeba wypracować','na miłość wystarczy być','miłość nie istnieje'],1,'А «синдром Вокульского» — любовь надо заработать.'],
+['Gąsienica i motyl w Paryżu to metafora…',['przemiany Wokulskiego','upadku arystokracji','Napoleona'],0,'Ewolucjonizm: Вокульский, видимо, на этапе куколки.'],
+['Rzecki tęskni za…',['Napoleonem i jego potomkami','Wiosną Ludów 1905','carem'],0,'Устаревший романтик, Napoleonidzi.']
+];
+const R=[['Zasada 5 pytań','Какие события повлияли? Почему люди боялись/увлекались? Зачем обращались к образцам? Какую идею предложили? Какие позиции и почему?'],['Funkcjonalność','Контекст не просто упомянуть — объясни, как он помогает понять текст: «Rzecki zachowuje się tak, bo…»'],['Losy młodzieży pod zaborami','Dziady III (cela, opowiadanie Sobolewskiego) + kontekst: proces filomatów, Kongres Wiedeński'],['Postawy wobec Boga','Konrad (bunt, prometeizm) vs ks. Piotr (pokora); kontekst: mit Prometeusza, Księga Hioba'],['Kto decyduje o losie?','Makbet/Balladyna, Lalka (determinizm Taine’a), Tren XIX'],['Jednostka a społeczeństwo','Lalka + utylitaryzm Milla, praca organiczna; Antenor w Odprawie'],['Konfrontacja marzeń z rzeczywistością','Wokulski idealizuje miłość, Rzecki — Napoleona; kontekst: Don Kichote, „przeklęte książki”'],['Wady narodowe','Skarga, Krasicki, Grób Agamemnona, Salon Warszawski']];
+const S={get(k,d){try{const v=localStorage.getItem('pl_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pl_'+k,JSON.stringify(v))}catch(e){}}};
+let tab=S.get('tab','e'),ei=S.get('ei',5),fi=0,fl=false,qi=0,sc=0,ans=false,best=S.get('best',null);
+const order=[...Q.keys()];
+const tabs=[['e','Эпохи'],['f','Карточки'],['q','Тест'],['r','Сочинение']];
+const T=document.getElementById('tabs'),V=document.getElementById('view');
+function rt(){T.innerHTML=tabs.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}
+function rv(){
+if(tab==='e'){const e=E[ei];V.innerHTML=`<h1>Epoki</h1><div class="ep">${E.map((x,i)=>`<button data-e="${i}" class="${i===ei?'on':''}">${x.n}</button>`).join('')}</div><div class="cd"><div class="sm">${e.y}</div><h3>${e.n}</h3><p class="vibe">${e.v}</p><p style="margin:0">${e.s}</p></div><div class="cd"><div class="sm" style="margin-bottom:4px">Ключевые слова — по-польски, как на работе</div><div class="tg">${e.t.map(t=>`<div><b>${t[0]}</b>${t[1]}</div>`).join('')}</div>${e.x.length?`<div class="sm" style="margin:14px 0 6px">Тексты</div><ul>${e.x.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="hk">${e.h}</div></div><div class="row"><button data-a="ep" ${ei===0?'style="visibility:hidden"':''}>← ${ei>0?E[ei-1].n:''}</button><button data-a="en" ${ei===E.length-1?'style="visibility:hidden"':''}>${ei<E.length-1?E[ei+1].n:''} →</button></div>`;const on=V.querySelector('.ep .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
+else if(tab==='f'){const c=F[fi];V.innerHTML=`<h1>Karty</h1><div class="sm" style="margin-bottom:8px">Карточка ${fi+1} из ${F.length}. Вспомни идею, потом нажми.</div><div class="cd flip" data-a="flip"><div><div style="font-size:26px;font-weight:600">${c[0]}</div>${fl?`<div style="margin-top:12px;font-size:19px;color:var(--acc)">${c[1]}</div>`:'<div class="sm" style="margin-top:12px">нажми, чтобы перевернуть</div>'}</div></div><div class="row"><button data-a="fp">Назад</button><button data-a="fn" class="prim">Дальше</button></div><div class="row" style="margin-top:8px"><button data-a="fs">Перемешать</button></div>`}
+else if(tab==='q'){if(qi>=Q.length){if(best===null||sc>best){best=sc;S.set('best',best)}V.innerHTML=`<h1>Test</h1><div class="cd"><h3>Результат: ${sc} из ${Q.length}</h3><p class="sm">${sc>=26?'Отлично, ты готов.':sc>=20?'Хорошо. Перечитай подсказки к ошибкам.':'Пройди эпохи ещё раз и повтори тест.'} Лучший результат: ${best}.</p><button data-a="qr" class="prim">Ещё раз</button></div>`;return}const q=Q[order[qi]];V.innerHTML=`<h1>Test</h1><div class="sm">Вопрос ${qi+1} из ${Q.length} · верно: ${sc}${best!==null?' · рекорд: '+best:''}</div><div class="cd" style="margin-top:8px"><p style="margin:0 0 8px;font-weight:600">${q[0]}</p>${q[1].map((o,i)=>`<button class="op" data-o="${i}">${o}</button>`).join('')}<div id="fb" class="sm" style="margin-top:8px"></div></div><button data-a="qn" class="prim" style="width:100%">Следующий</button><div class="err" id="qe"></div>`}
+else{V.innerHTML=`<h1>Rozprawka</h1><div class="cd"><div class="sm" style="margin-bottom:6px">Как вставить kontekst в сочинение</div><p style="margin:0">Шаблон: <i>„Postawę bohatera można lepiej zrozumieć w kontekście… (epoka/filozofia/biografia), ponieważ…”</i></p></div>${R.map(r=>`<div class="cd"><b>${r[0]}</b><p style="margin:4px 0 0;font-size:15px">${r[1]}</p></div>`).join('')}`}
+S.set('tab',tab);S.set('ei',ei);
+}
+function sh(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-t],[data-e],[data-a],[data-o]');if(!b)return;const d=b.dataset;
+if(d.t){tab=d.t;rt();rv();scrollTo(0,0);return}
+if(d.e){ei=+d.e;rv();return}
+if(d.o!==undefined){if(ans)return;ans=true;const q=Q[order[qi]],k=+d.o;document.querySelectorAll('.op').forEach((x,i)=>{if(i===q[2])x.classList.add('ok');else if(i===k)x.classList.add('no')});if(k===q[2])sc++;document.getElementById('fb').textContent=(k===q[2]?'Верно. ':'Неверно. ')+q[3];document.getElementById('qe').textContent='';return}
+const a=d.a;
+if(a==='flip'){fl=!fl}else if(a==='fn'){fi=(fi+1)%F.length;fl=false}else if(a==='fp'){fi=(fi-1+F.length)%F.length;fl=false}else if(a==='fs'){sh(F);fi=0;fl=false}
+else if(a==='en'){ei=Math.min(E.length-1,ei+1);scrollTo(0,0)}else if(a==='ep'){ei=Math.max(0,ei-1);scrollTo(0,0)}
+else if(a==='qn'){if(!ans){document.getElementById('qe').textContent='Сначала выбери ответ';return}qi++;ans=false}
+else if(a==='qr'){qi=0;sc=0;ans=false;sh(order)}
+rv()});
+sh(order);rt();rv();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
