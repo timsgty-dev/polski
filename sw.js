@@ -1,4 +1,4 @@
-const C='polski-v7',A=['./','index.html','manifest.json','icon.png'];
+const C='polski-v8',A=['./','index.html','manifest.json','icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 // Сначала сеть, но если она не ответила за 3 секунды, а копия в кеше есть, показываем копию.
