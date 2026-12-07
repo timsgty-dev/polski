@@ -8,44 +8,83 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Polski">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff4e6">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--card:#f6f5f2;--ink:#1a1a1a;--mut:#6b6b6b;--line:#e3e1dc;--acc:#1f4fd1;--accbg:#e8eefc;--ok:#1d7a3e;--okbg:#e3f3e8;--no:#b42318;--nobg:#fbe6e4;--hk:#fff4d6;--hkink:#5a4200}
-@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f1f;--ink:#ededed;--mut:#9a9a9a;--line:#333;--acc:#8fb0ff;--accbg:#1d2747;--ok:#7fd49b;--okbg:#17321f;--no:#ff9b91;--nobg:#3a1714;--hk:#3a3010;--hkink:#f3dc9a}}
+:root{color-scheme:light dark;--bg:#fff4e6;--card:#fff;--ink:#2b2140;--mut:#7a6f8a;--line:#efe3d3;--sh:0 4px 0 #e8d8c3;--ok:#16a34a;--no:#e11d48;--c:#6d5efc;--cs:#eeeaff}
+@media(prefers-color-scheme:dark){:root{--bg:#17132a;--card:#241e3d;--ink:#f3efff;--mut:#a89fc4;--line:#352d55;--sh:0 4px 0 #0e0b1c;--cs:#2e2756}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 80px) env(safe-area-inset-left)}
-main{max-width:720px;margin:0 auto;padding:16px}
-h1{font-size:26px;margin:4px 0 12px;font-weight:700}
-h3{font-size:22px;margin:2px 0 8px}
-button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}
-.nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
-.nav button{border:0;background:none;font-size:14px;color:var(--mut)}
-.nav button.on{color:var(--acc);font-weight:600}
-.ep{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin:0 -16px 12px;padding-inline:16px;scrollbar-width:none}
-.ep button{flex:none;font-size:15px;min-height:40px;padding:6px 14px;border-radius:20px}
-.ep button.on{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
-.cd{background:var(--card);border-radius:16px;padding:16px;margin:0 0 12px}
-.sm{font-size:14px;color:var(--mut)}
-.vibe{font-family:Georgia,serif;font-size:19px;margin:0 0 10px}
-.tg div{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-.tg div:last-child{border:0}
-.tg b{display:block}
-.hk{background:var(--hk);color:var(--hkink);border-radius:12px;padding:12px;font-size:15px;margin-top:12px}
-ul{margin:0;padding-left:20px;font-size:15px}li{margin:4px 0}
-.op{display:block;width:100%;text-align:left;margin:8px 0;background:var(--bg)}
-.ok{background:var(--okbg)!important;color:var(--ok);border-color:var(--ok)!important}
-.no{background:var(--nobg)!important;color:var(--no);border-color:var(--no)!important}
-.flip{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
-.prim{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-.err{color:var(--no);font-size:14px;margin-top:6px;min-height:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,-apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 84px) env(safe-area-inset-left);overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:0 16px 16px}
+h1,h2,h3{font-weight:900;line-height:1.1;margin:0}
+button{font:800 16px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;min-height:48px;cursor:pointer;box-shadow:var(--sh);transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:none}
+.big{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000);width:100%;font-size:18px}
+.hud{position:sticky;top:0;z-index:4;background:var(--bg);padding:10px 16px 8px;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
+.lv{flex:none;width:44px;height:44px;border-radius:14px;background:#6d5efc;color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 3px 0 #4a3ccc}
+.bar{flex:1;height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffb020,#ff5e7e,#8b5cf6);transition:width .5s}
+.pill{flex:none;font-weight:900;font-size:15px;padding:6px 10px;border-radius:12px;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;gap:4px}
+.pill svg{width:18px;height:18px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--card);border-top:2px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;box-shadow:none;background:none;font-size:13px;color:var(--mut);padding:4px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:14px}
+.nav button.on{color:#6d5efc;background:var(--cs)}
+.nav svg{width:26px;height:26px}
+.map{position:relative;padding:12px 0 20px}
+.node{display:flex;align-items:center;gap:14px;margin:0 0 18px;cursor:pointer}
+.node:nth-child(even){flex-direction:row-reverse;text-align:right}
+.orb{flex:none;width:82px;height:82px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:28px;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000),inset 0 -8px 0 rgba(0,0,0,.12);position:relative;transition:transform .15s}
+.node:active .orb{transform:translateY(4px) scale(.97)}
+.orb .ck{position:absolute;right:-4px;top:-4px;width:30px;height:30px;border-radius:50%;background:#ffc21a;color:#5a3b00;font-size:17px;display:grid;place-items:center;border:3px solid var(--bg)}
+.node b{display:block;font-size:20px;font-weight:900}
+.node small{color:var(--mut);font-size:14px}
+.hero{background:var(--c);color:#fff;border-radius:24px;padding:20px;margin:6px 0 14px;position:relative;overflow:hidden;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.15)}
+.hero h2{font-size:34px}
+.hero .y{opacity:.85;font-weight:800;font-size:14px}
+.hero p{margin:10px 0 0;font-size:19px;font-weight:800;position:relative}
+.cd{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:var(--sh)}
+.lab{font-size:13px;font-weight:900;color:var(--c);text-transform:none;margin-bottom:8px;letter-spacing:.02em}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chip{background:var(--cs);border:2px solid transparent;border-radius:14px;padding:10px 12px;cursor:pointer;box-shadow:none;text-align:left;width:100%;font-weight:700;min-height:0}
+.chip b{display:block;font-weight:900;color:var(--c)}
+.chip span{display:block;font-size:15px;color:var(--ink)}
+.chip.hid span{filter:blur(6px);opacity:.5;user-select:none}
+.chip.new{border-color:var(--c)}
+.hk{background:#ffe27a;color:#4a3500;border-radius:18px;padding:14px;font-weight:800;box-shadow:0 4px 0 #e8c24a}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+.fc{perspective:1000px;height:240px;margin:0 0 16px;cursor:pointer}
+.fi{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.on .fi{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;border-radius:24px;display:grid;place-items:center;text-align:center;padding:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fa{background:var(--c);color:#fff;font-size:30px;font-weight:900;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.fb{background:var(--card);border:3px solid var(--c);color:var(--ink);font-size:22px;font-weight:800;transform:rotateY(180deg)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.op{display:block;width:100%;text-align:left;margin:10px 0;font-weight:800}
+.op.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 4px 0 #16a34a}
+.op.no{background:#ffe4e6;border-color:#e11d48;color:#881337;box-shadow:0 4px 0 #e11d48;animation:sh .3s}
+.fbk{border-radius:16px;padding:12px 14px;font-weight:800;margin-top:6px}
+.fbk.ok{background:#dcfce7;color:#14532d}.fbk.no{background:#ffe4e6;color:#881337}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:translate(-50%,0) scale(.6);opacity:0}20%{opacity:1;transform:translate(-50%,-10px) scale(1.15)}100%{transform:translate(-50%,-70px) scale(1);opacity:0}}
+.xp{position:fixed;left:50%;top:40%;z-index:9;font-weight:900;font-size:30px;color:#ff9f0a;-webkit-text-stroke:1px #fff;pointer-events:none;animation:pop 1s forwards}
+@keyframes cf{to{transform:translate(var(--x),110vh) rotate(720deg)}}
+.cf{position:fixed;top:-10px;width:10px;height:14px;z-index:9;border-radius:3px;pointer-events:none;animation:cf 1.8s ease-in forwards}
+.qh{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px;font-weight:900}
+.combo{background:#ff5e7e;color:#fff;border-radius:12px;padding:4px 10px;font-size:14px}
+.qbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:14px}.qbar i{display:block;height:100%;background:#6d5efc;transition:width .3s}
+.stars{font-size:54px;letter-spacing:6px;text-align:center;color:#ffc21a;-webkit-text-stroke:2px #e0a000}
+.stars .off{color:var(--line);-webkit-text-stroke:2px var(--line)}
+.err{color:var(--no);font-weight:800;font-size:15px;min-height:22px;margin-top:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main id="view"><h1>Polski — epoki</h1><p class="sm">Загрузка…</p></main>
+<div class="hud" id="hud"></div>
+<main id="view"><p>Загрузка…</p></main>
 <nav class="nav" id="tabs"></nav>
 <script>
 {
@@ -84,7 +123,7 @@ const Q=[
 ['Winkelriedyzm to idea z…',['Kordiana','Pana Tadeusza','Balladyny'],0,'Монолог на Монблане.'],
 ['„Pawiem narodów byłaś i papugą” — utwór?',['Testament mój','Grób Agamemnona','Fatum'],1,'Słowacki критикует шляхту.'],
 ['Teza + antyteza = synteza — kto?',['Hegel','Fichte','Comte'],0,'Триада Гегеля.'],
-['Utylitaryzm w pozytywizmie sformułował…',['Spencer','Mill','Darwin'],1,'Spencer — организм-общество.'],
+['Utylitaryzm w pozytywizmie sformułował…',['Spencer','Mill','Darwin'],1,'Mill — utylitaryzm, а Spencer — общество-организм.'],
 ['Praca u podstaw to…',['edukacja najbiedniejszych','budowa kolei','walka zbrojna'],0,'Учить народ, особенно крестьян.'],
 ['Kim jest Starski wobec Wokulskiego?',['przyjacielem','jungowskim cieniem','ojcem'],1,'Полная противоположность и соперник.'],
 ['„Syndrom Izabeli” wg Tokarczuk to przekonanie, że…',['miłość trzeba wypracować','na miłość wystarczy być','miłość nie istnieje'],1,'А «синдром Вокульского» — любовь надо заработать.'],
@@ -92,31 +131,48 @@ const Q=[
 ['Rzecki tęskni za…',['Napoleonem i jego potomkami','Wiosną Ludów 1905','carem'],0,'Устаревший романтик, Napoleonidzi.']
 ];
 const R=[['Zasada 5 pytań','Какие события повлияли? Почему люди боялись/увлекались? Зачем обращались к образцам? Какую идею предложили? Какие позиции и почему?'],['Funkcjonalność','Контекст не просто упомянуть — объясни, как он помогает понять текст: «Rzecki zachowuje się tak, bo…»'],['Losy młodzieży pod zaborami','Dziady III (cela, opowiadanie Sobolewskiego) + kontekst: proces filomatów, Kongres Wiedeński'],['Postawy wobec Boga','Konrad (bunt, prometeizm) vs ks. Piotr (pokora); kontekst: mit Prometeusza, Księga Hioba'],['Kto decyduje o losie?','Makbet/Balladyna, Lalka (determinizm Taine’a), Tren XIX'],['Jednostka a społeczeństwo','Lalka + utylitaryzm Milla, praca organiczna; Antenor w Odprawie'],['Konfrontacja marzeń z rzeczywistością','Wokulski idealizuje miłość, Rzecki — Napoleona; kontekst: Don Kichote, „przeklęte książki”'],['Wady narodowe','Skarga, Krasicki, Grób Agamemnona, Salon Warszawski']];
-const S={get(k,d){try{const v=localStorage.getItem('pl_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pl_'+k,JSON.stringify(v))}catch(e){}}};
-let tab=S.get('tab','e'),ei=S.get('ei',5),fi=0,fl=false,qi=0,sc=0,ans=false,best=S.get('best',null);
-const order=[...Q.keys()];
-const tabs=[['e','Эпохи'],['f','Карточки'],['q','Тест'],['r','Сочинение']];
-const T=document.getElementById('tabs'),V=document.getElementById('view');
-function rt(){T.innerHTML=tabs.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}
-function rv(){
-if(tab==='e'){const e=E[ei];V.innerHTML=`<h1>Epoki</h1><div class="ep">${E.map((x,i)=>`<button data-e="${i}" class="${i===ei?'on':''}">${x.n}</button>`).join('')}</div><div class="cd"><div class="sm">${e.y}</div><h3>${e.n}</h3><p class="vibe">${e.v}</p><p style="margin:0">${e.s}</p></div><div class="cd"><div class="sm" style="margin-bottom:4px">Ключевые слова — по-польски, как на работе</div><div class="tg">${e.t.map(t=>`<div><b>${t[0]}</b>${t[1]}</div>`).join('')}</div>${e.x.length?`<div class="sm" style="margin:14px 0 6px">Тексты</div><ul>${e.x.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="hk">${e.h}</div></div><div class="row"><button data-a="ep" ${ei===0?'style="visibility:hidden"':''}>← ${ei>0?E[ei-1].n:''}</button><button data-a="en" ${ei===E.length-1?'style="visibility:hidden"':''}>${ei<E.length-1?E[ei+1].n:''} →</button></div>`;const on=V.querySelector('.ep .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
-else if(tab==='f'){const c=F[fi];V.innerHTML=`<h1>Karty</h1><div class="sm" style="margin-bottom:8px">Карточка ${fi+1} из ${F.length}. Вспомни идею, потом нажми.</div><div class="cd flip" data-a="flip"><div><div style="font-size:26px;font-weight:600">${c[0]}</div>${fl?`<div style="margin-top:12px;font-size:19px;color:var(--acc)">${c[1]}</div>`:'<div class="sm" style="margin-top:12px">нажми, чтобы перевернуть</div>'}</div></div><div class="row"><button data-a="fp">Назад</button><button data-a="fn" class="prim">Дальше</button></div><div class="row" style="margin-top:8px"><button data-a="fs">Перемешать</button></div>`}
-else if(tab==='q'){if(qi>=Q.length){if(best===null||sc>best){best=sc;S.set('best',best)}V.innerHTML=`<h1>Test</h1><div class="cd"><h3>Результат: ${sc} из ${Q.length}</h3><p class="sm">${sc>=26?'Отлично, ты готов.':sc>=20?'Хорошо. Перечитай подсказки к ошибкам.':'Пройди эпохи ещё раз и повтори тест.'} Лучший результат: ${best}.</p><button data-a="qr" class="prim">Ещё раз</button></div>`;return}const q=Q[order[qi]];V.innerHTML=`<h1>Test</h1><div class="sm">Вопрос ${qi+1} из ${Q.length} · верно: ${sc}${best!==null?' · рекорд: '+best:''}</div><div class="cd" style="margin-top:8px"><p style="margin:0 0 8px;font-weight:600">${q[0]}</p>${q[1].map((o,i)=>`<button class="op" data-o="${i}">${o}</button>`).join('')}<div id="fb" class="sm" style="margin-top:8px"></div></div><button data-a="qn" class="prim" style="width:100%">Следующий</button><div class="err" id="qe"></div>`}
-else{V.innerHTML=`<h1>Rozprawka</h1><div class="cd"><div class="sm" style="margin-bottom:6px">Как вставить kontekst в сочинение</div><p style="margin:0">Шаблон: <i>„Postawę bohatera można lepiej zrozumieć w kontekście… (epoka/filozofia/biografia), ponieważ…”</i></p></div>${R.map(r=>`<div class="cd"><b>${r[0]}</b><p style="margin:4px 0 0;font-size:15px">${r[1]}</p></div>`).join('')}`}
-S.set('tab',tab);S.set('ei',ei);
-}
-function sh(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-t],[data-e],[data-a],[data-o]');if(!b)return;const d=b.dataset;
-if(d.t){tab=d.t;rt();rv();scrollTo(0,0);return}
-if(d.e){ei=+d.e;rv();return}
-if(d.o!==undefined){if(ans)return;ans=true;const q=Q[order[qi]],k=+d.o;document.querySelectorAll('.op').forEach((x,i)=>{if(i===q[2])x.classList.add('ok');else if(i===k)x.classList.add('no')});if(k===q[2])sc++;document.getElementById('fb').textContent=(k===q[2]?'Верно. ':'Неверно. ')+q[3];document.getElementById('qe').textContent='';return}
+const COL=['#f59e0b','#8b5cf6','#10b981','#e11d48','#0ea5e9','#6366f1','#f97316'],ROM=['I','II','III','IV','V','VI','VII'];
+const S={get(k,d){try{const v=localStorage.getItem('pl2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pl2_'+k,JSON.stringify(v))}catch(e){}}};
+let xp=S.get('xp',0),done=S.get('done',[]),seen=S.get('seen',{}),best=S.get('best',0),tab=S.get('tab','m'),ep=null;
+let deck=[...F.keys()],fi=0,fl=false,known=0,qs=[],qi=0,sc=0,combo=0,ans=false;
+const IC={m:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',f:'<rect x="4" y="5" width="13" height="16" rx="3"/><path d="M8 3h10a3 3 0 0 1 3 3v12"/>',q:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',r:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>'};
+const svg=(p,f)=>`<svg viewBox="0 0 24 24" fill="${f||'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const STAR='<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>';
+const tabs=[['m','Карта'],['f','Карточки'],['q','Тест'],['r','Сочинение']];
+const T=document.getElementById('tabs'),V=document.getElementById('view'),H=document.getElementById('hud');
+const save=()=>{S.set('xp',xp);S.set('done',done);S.set('seen',seen);S.set('best',best);S.set('tab',tab)};
+function hud(){const lv=Math.floor(xp/100)+1;H.innerHTML=`<div class="lv">${lv}</div><div class="bar"><i style="width:${xp%100}%"></i></div><div class="pill" style="color:#f5a300">${svg(STAR,'#ffc21a')}${xp}</div><div class="pill">${done.length}/7</div>`}
+function gain(n,e){xp+=n;save();hud();const d=document.createElement('div');d.className='xp';d.textContent='+'+n+' XP';if(e){d.style.top=Math.max(80,e.clientY-30)+'px'}document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function confetti(){const c=['#ffc21a','#ff5e7e','#8b5cf6','#10b981','#0ea5e9','#f97316'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.setProperty('--x',(Math.random()*200-100)+'px');d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}}
+function rt(){T.innerHTML=tabs.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${svg(IC[t[0]])}${t[1]}</button>`).join('')}
+function sh(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function rv(){document.documentElement.style.setProperty('--c','#6d5efc');
+if(tab==='m'&&ep===null){V.innerHTML=`<h1 style="font-size:30px;margin:6px 0 2px">Путь по эпохам</h1><p style="color:var(--mut);margin:0 0 8px">Открывай уровни, раскрывай термины, собирай XP.</p><div class="map">${E.map((e,i)=>`<div class="node" data-e="${i}" style="--c:${COL[i]}"><div class="orb">${ROM[i]}${done.includes(i)?'<span class="ck">✓</span>':''}</div><div><b>${e.n}</b><small>${e.y}</small></div></div>`).join('')}</div>`}
+else if(tab==='m'){const e=E[ep],c=COL[ep];document.documentElement.style.setProperty('--c',c);document.documentElement.style.setProperty('--cs',`color-mix(in srgb,${c} 14%,var(--card))`);const n=e.t.filter((_,j)=>seen[ep+'-'+j]).length;
+V.innerHTML=`<button data-a="back" style="margin:6px 0 4px;min-height:40px;padding:6px 14px">← Карта</button><div class="hero"><div class="y">Уровень ${ROM[ep]} · ${e.y}</div><h2>${e.n}</h2><p>${e.v}</p></div><div class="cd"><div class="lab">Почему так было</div>${e.s}</div><div class="cd"><div class="lab">Термины · открыто ${n}/${e.t.length} · нажми, чтобы раскрыть</div><div class="chips">${e.t.map((t,j)=>{const s=seen[ep+'-'+j];return`<button class="chip ${s?'':'hid new'}" data-c="${j}"><b>${t[0]}</b><span>${s?t[1]:'сначала вспомни сам'}</span></button>`}).join('')}</div></div>${e.x.length?`<div class="cd"><div class="lab">Тексты</div><ul>${e.x.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}<div class="hk" style="margin-bottom:16px">${e.h}</div>${done.includes(ep)?`<p style="text-align:center;font-weight:900;color:var(--c)">Уровень пройден ✓</p>`:`<button class="big" data-a="done">Эпоха изучена · +30 XP</button>`}${ep<6?`<button data-a="next" style="width:100%;margin-top:12px">Дальше: ${E[ep+1].n} →</button>`:''}`}
+else if(tab==='f'){const k=deck[fi],c=F[k],col=COL[k%7];document.documentElement.style.setProperty('--c',col);V.innerHTML=`<h1 style="font-size:30px;margin:6px 0 2px">Карточки</h1><p style="color:var(--mut);margin:0 0 14px">Осталось ${deck.length-fi} · знаю: ${known}</p>${fi<deck.length?`<div class="fc ${fl?'on':''}" data-a="flip"><div class="fi"><div class="fa">${c[0]}</div><div class="fb">${c[1]}</div></div></div>${fl?`<div class="row"><button data-a="again">Ещё учу</button><button class="big" data-a="know" style="width:auto">Знаю! +5</button></div>`:`<button class="big" data-a="flip">Перевернуть</button>`}`:`<div class="cd" style="text-align:center"><h2>Колода пройдена!</h2><p>Ты знаешь ${known} из ${F.length}.</p><button class="big" data-a="fr">Перемешать и заново</button></div>`}`}
+else if(tab==='q'){if(!qs.length){V.innerHTML=`<h1 style="font-size:30px;margin:6px 0 2px">Тест-раунд</h1><p style="color:var(--mut)">10 случайных вопросов. +10 XP за ответ, бонус за серию от 3 подряд. Рекорд: ${best}/10.</p><button class="big" data-a="qs">Играть</button>`;return}
+if(qi>=qs.length){const st=sc>=10?3:sc>=8?2:sc>=6?1:0;if(sc>best){best=sc;save()}V.innerHTML=`<div class="cd" style="text-align:center;margin-top:10px"><div class="stars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div><h2 style="margin:6px 0">${sc} из 10</h2><p style="color:var(--mut)">${st===3?'Идеально! Ты машина.':st===2?'Очень круто, почти идеально.':st===1?'Неплохо! Ещё раунд для звёзд.':'Загляни на карту и попробуй ещё.'}</p><button class="big" data-a="qs">Ещё раунд</button></div>`;if(st===3)confetti();return}
+const q=Q[qs[qi]];V.innerHTML=`<div class="qh"><span>Вопрос ${qi+1}/10</span>${combo>=2?`<span class="combo">серия ×${combo}</span>`:''}</div><div class="qbar"><i style="width:${qi*10}%"></i></div><div class="cd"><h3 style="font-size:21px">${q[0]}</h3>${q[1].map((o,i)=>`<button class="op" data-o="${i}">${o}</button>`).join('')}<div id="fb"></div></div><button class="big" data-a="qn">Дальше</button><div class="err" id="qe"></div>`}
+else{V.innerHTML=`<h1 style="font-size:30px;margin:6px 0 2px">Rozprawka</h1><p style="color:var(--mut);margin:0 0 12px">Как вставить kontekst и получить баллы.</p><div class="hero" style="--c:#6d5efc"><div class="y">Шаблон</div><p>„Postawę bohatera można lepiej zrozumieć w kontekście… ponieważ…”</p></div>${R.map((r,i)=>`<div class="cd" style="border-color:${COL[i%7]};box-shadow:0 4px 0 ${COL[i%7]}"><div class="lab" style="color:${COL[i%7]};font-size:17px">${r[0]}</div>${r[1]}</div>`).join('')}`}
+save()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-t],[data-e],[data-a],[data-o],[data-c]');if(!b)return;const d=b.dataset;
+if(d.t){tab=d.t;ep=null;rt();rv();scrollTo(0,0);return}
+if(d.e){ep=+d.e;rv();scrollTo(0,0);return}
+if(d.c!==undefined){const k=ep+'-'+d.c;if(!seen[k]){seen[k]=1;gain(2,ev);rv()}return}
+if(d.o!==undefined){if(ans)return;ans=true;const q=Q[qs[qi]],k=+d.o,ok=k===q[2];document.querySelectorAll('.op').forEach((x,i)=>{if(i===q[2])x.classList.add('ok');else if(i===k)x.classList.add('no')});if(ok){sc++;combo++;gain(10+(combo>=3?5:0),ev);if(combo%5===0)confetti()}else combo=0;document.getElementById('fb').innerHTML=`<div class="fbk ${ok?'ok':'no'}">${ok?'Верно!':'Мимо.'} ${q[3]}</div>`;document.getElementById('qe').textContent='';return}
 const a=d.a;
-if(a==='flip'){fl=!fl}else if(a==='fn'){fi=(fi+1)%F.length;fl=false}else if(a==='fp'){fi=(fi-1+F.length)%F.length;fl=false}else if(a==='fs'){sh(F);fi=0;fl=false}
-else if(a==='en'){ei=Math.min(E.length-1,ei+1);scrollTo(0,0)}else if(a==='ep'){ei=Math.max(0,ei-1);scrollTo(0,0)}
-else if(a==='qn'){if(!ans){document.getElementById('qe').textContent='Сначала выбери ответ';return}qi++;ans=false}
-else if(a==='qr'){qi=0;sc=0;ans=false;sh(order)}
+if(a==='back'){ep=null;scrollTo(0,0)}
+else if(a==='done'){if(!done.includes(ep)){done.push(ep);gain(30,ev);confetti()}}
+else if(a==='next'){ep++;scrollTo(0,0)}
+else if(a==='flip'){fl=!fl}
+else if(a==='know'){known++;fi++;fl=false;gain(5,ev)}
+else if(a==='again'){deck.push(deck[fi]);fi++;fl=false}
+else if(a==='fr'){deck=sh([...F.keys()]);fi=0;known=0;fl=false}
+else if(a==='qs'){qs=sh([...Q.keys()]).slice(0,10);qi=0;sc=0;combo=0;ans=false}
+else if(a==='qn'){if(!ans){document.getElementById('qe').textContent='Сначала выбери ответ';return}qi++;ans=false;scrollTo(0,0)}
 rv()});
-sh(order);rt();rv();
+sh(deck);rt();hud();rv();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
